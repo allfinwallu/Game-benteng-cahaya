@@ -2,6 +2,9 @@
   "framework": null,
   "buildCommand": "node tools/update-sw.mjs",
   "outputDirectory": ".",
+  "rewrites": [
+  { "source": "/.well-known/assetlinks.json", "destination": "/assetlinks.json" }
+],
   "headers": [
     {
       "source": "/(.*)",
