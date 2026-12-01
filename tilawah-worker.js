@@ -6,9 +6,10 @@ const AUDIO_CACHE = 'benteng-tilawah-v1'; // jangan diubah: dipakai offline.js
 const SHELL_PREFIX = 'benteng-shell-';
 
 /*GEN:START*/
-const VERSION = '7e7d556af2';
+const VERSION = '43c74b66a7';
 const PRECACHE = [
   "./",
+  "./assetlinks.json",
   "./assets/fonts/OFL.txt",
   "./assets/fonts/naskh.ttf",
   "./assets/icons/apple-touch-icon.png",
@@ -86,6 +87,7 @@ const PRECACHE = [
   "./share.js",
   "./stages.js",
   "./style.css",
+  "./theme.css",
   "./world.js"
 ];
 /*GEN:END*/
