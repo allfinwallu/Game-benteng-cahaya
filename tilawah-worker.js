@@ -6,7 +6,7 @@ const AUDIO_CACHE = 'benteng-tilawah-v1'; // jangan diubah: dipakai offline.js
 const SHELL_PREFIX = 'benteng-shell-';
 
 /*GEN:START*/
-const VERSION = '43c74b66a7';
+const VERSION = 'd204ca996b';
 const PRECACHE = [
   "./",
   "./assetlinks.json",
