@@ -6,12 +6,16 @@ const AUDIO_CACHE = 'benteng-tilawah-v1'; // jangan diubah: dipakai offline.js
 const SHELL_PREFIX = 'benteng-shell-';
 
 /*GEN:START*/
-const VERSION = '15bd208830';
+const VERSION = '37f0405e0f';
 const PRECACHE = [
   "./",
+  "./assetlinks.json",
   "./assets/cutscene/gerbang-cahaya-poster.jpg",
   "./assets/cutscene/gerbang-cahaya.mp4",
+  "./assets/fonts/OFL-crimson.txt",
   "./assets/fonts/OFL.txt",
+  "./assets/fonts/crimson-semibold-italic.ttf",
+  "./assets/fonts/crimson-semibold.ttf",
   "./assets/fonts/naskh.ttf",
   "./assets/icons/apple-touch-icon.png",
   "./assets/icons/favicon-32.png",
@@ -89,6 +93,7 @@ const PRECACHE = [
   "./share.js",
   "./stages.js",
   "./style.css",
+  "./theme.css",
   "./world.js"
 ];
 /*GEN:END*/

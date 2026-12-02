@@ -8,7 +8,6 @@ import {showCredits} from './credits.js';
 import {stages,progress,award,loadStage} from './stages.js';
 import {pads,road,scenery,tower,cloud,drawBoss,stageArt,portraitGarden,gardenFor,gardenName} from './world.js';
 import {playLevelCue,unlockVoice,unlock,sync,toggleAudio,replayVerse,sound,silence,prime,recite,stopVerse,holdMusic} from './audio.js';
-import {primeCutscene,playCutscene,hideCutscene} from './cutscene.js';
 const $=s=>document.querySelector(s), map=$('#map'),c=map.getContext('2d'),bg=document.createElement('canvas');
 let stage = {...stages[0],verses:[]};
 const verse = () => stage.verses[level];
@@ -137,21 +136,16 @@ async function choose(item){
   }
   pending=true;loadNote.textContent='Memuat Ayat... '+item.name;
   grid.inert=true;
-  let covered=false;
   try{
-    holdMusic(true);primeCutscene();
     try{unlockVoice(item.startGlobalAyah);unlock()}catch{}
     const chosen=await loadStage(item);
     void prepareOffline(chosen);
-    // Ayat sudah termuat: putar cutscene, lalu siapkan level di belakangnya dan pudar ke permainan.
-    covered=true;
-    await playCutscene();
-    holdMusic(false);
+    // Cutscene hanya tampil sekali di awal (setelah layar muat); level langsung dimulai.
     begin(chosen);
     loadNote.textContent='';
   }
   catch{loadNote.textContent='Ayat gagal dimuat. Ketuk surat untuk mencoba lagi.'}
-  finally{holdMusic(false);if(covered)await hideCutscene();pending=false;grid.inert=false}
+  finally{pending=false;grid.inert=false}
 }
 let mapPage=0;
 function paginate(){
