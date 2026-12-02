@@ -66,7 +66,7 @@ export function playCutscene({onCovered} = {}) {
     const fadeAudio = () => {
       if (done) return;
       const left = (video.duration || 0) - video.currentTime;
-      if (left > 0 && left < FADE_AUDIO) video.volume = Math.max(0, left / FADE_AUDIO);
+      if (left > 0 && left < FADE_AUDIO) video.volume = Math.min(1, Math.max(0, left / FADE_AUDIO));
       raf = requestAnimationFrame(fadeAudio);
     };
 
@@ -77,7 +77,7 @@ export function playCutscene({onCovered} = {}) {
       const from = video.volume, t0 = performance.now();
       const ramp = now => {
         const k = Math.min(1, (now - t0) / 220);
-        video.volume = from * (1 - k);
+        video.volume = Math.min(1, Math.max(0, from * (1 - k)));
         if (k < 1) raf = requestAnimationFrame(ramp);
         else { done = false; end(); }
       };
