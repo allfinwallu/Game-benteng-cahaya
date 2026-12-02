@@ -2,6 +2,8 @@ const splash=document.querySelector('#splash');
 const logo=document.querySelector('#splashLogo');
 const menu=document.querySelector('#title');
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+// Cutscene dimuat terpisah: bila modulnya bermasalah, game tetap jalan tanpa cutscene.
+const cut=await import('./cutscene.js').then(m=>(m.preloadCutscene(),m)).catch(()=>null);
 const started=performance.now();
 const dust=document.querySelector('#splashDust');
 for(let i=0;i<46;i++){
@@ -21,12 +23,21 @@ try {
   ]);
   clearTimeout(timeout);
   await wait(Math.max(0,3300-(performance.now()-started)));
-  splash.classList.add('leaving');
-  await wait(matchMedia('(prefers-reduced-motion: reduce)').matches?0:550);
+  // Cutscene pembuka: muncul memudar di atas layar muat, lalu memudar lagi ke menu pilih surat.
+  // Bila cutscene bermasalah, alur lama (layar muat -> menu) tetap berjalan.
+  let cutscene=false;
+  if(cut){
+    try{await cut.playCutscene({onCovered:()=>splash.remove()});cutscene=true}catch{}
+  }
+  if(!cutscene){
+    splash.classList.add('leaving');
+    await wait(matchMedia('(prefers-reduced-motion: reduce)').matches?0:550);
+  }
   splash.remove();
   menu.inert=false;
   document.querySelector('#map').dataset.gameReady='true';
   window.mableTuningReady?.();
+  if(cutscene)await cut.hideCutscene();
 } catch {
   clearTimeout(timeout);
   document.querySelector('#splashActivity').hidden=true;

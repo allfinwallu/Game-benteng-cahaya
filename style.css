@@ -175,3 +175,20 @@ html,body{overscroll-behavior:none}
 #creditsSkip{top:10px;right:12px}
 #creditsDone{bottom:clamp(10px,3cqh,28px);left:50%;transform:translateX(-50%);background:#f3cb72;color:#143d37}
 #creditsDone[hidden],#creditsSkip[hidden]{display:none}
+
+/* ===== Cutscene Gerbang Cahaya ===== */
+#cutscene{position:fixed;inset:0;z-index:110;overflow:hidden;background:#05070b;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .65s ease-in-out,visibility 0s linear .65s}
+#cutscene.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .65s ease-in-out,visibility 0s}
+#cutscene.leaving{visibility:visible;pointer-events:none;transition:opacity .65s ease-in-out,visibility 0s}
+#cutBackdrop{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(26px) brightness(.5) saturate(1.15);pointer-events:none}
+#cutVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;pointer-events:none}
+@container display (max-aspect-ratio:3/5){#cutVideo{object-fit:cover}#cutBackdrop{display:none}}
+#cutSkip,#cutSound{position:absolute;z-index:2;border:1px solid #ffe29a66;border-radius:22px;background:#0a0f14a6;color:#fff0bd;font:600 13px/1 system-ui,sans-serif;padding:10px 16px;letter-spacing:.2px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:0 1px 3px #000a;opacity:0}
+#cutscene.on #cutSkip,#cutscene.on #cutSound{animation:cutBtnIn .6s ease-out 1s forwards}
+#cutSkip{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
+#cutSound{display:none;bottom:max(22px,env(safe-area-inset-bottom));left:50%;translate:-50% 0}
+#cutscene.on #cutSound{animation-delay:.3s}
+#cutscene.needsSound #cutSound{display:block}
+#cutSkip:focus-visible,#cutSound:focus-visible{outline:3px solid #ffd052}
+@keyframes cutBtnIn{to{opacity:.92}}
+@media(prefers-reduced-motion:reduce){#cutscene,#cutscene.on,#cutscene.leaving{transition:none}#cutscene.on #cutSkip,#cutscene.on #cutSound{animation:none;opacity:.92}}

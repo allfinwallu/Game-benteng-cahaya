@@ -11,12 +11,15 @@ const media = {
   "zap": "assets/media/e50f833a3ec9f9ebdb18d8dd9c9ebeed4b88c28aaf9a49599e2ef807e5ea33e2/zap.m2a"
 };
 const music=new Audio(assetUrl(media.courtyard));music.loop=true;music.volume=.21;
-let context,buffers={},muted=false,started=false,paused=false,lastZap=0;
+let context,buffers={},muted=false,started=false,paused=false,held=false,lastZap=0;
 try{muted=localStorage.getItem('benteng-mute')==='1'}catch{}
-export function sync(){music.muted=muted;if(started&&!paused&&!muted)music.play().catch(()=>{});else music.pause();const btn=document.querySelector('#mute');btn.textContent=muted?'🔇':'♫';btn.setAttribute('aria-pressed',String(muted));btn.title=btn.ariaLabel=muted?'Aktifkan suara':'Bisukan suara'}
+export function sync(){music.muted=muted;if(started&&!paused&&!muted&&!held)music.play().catch(()=>{});else music.pause();const btn=document.querySelector('#mute');btn.textContent=muted?'🔇':'♫';btn.setAttribute('aria-pressed',String(muted));btn.title=btn.ariaLabel=muted?'Aktifkan suara':'Bisukan suara'}
 let chimeReady;
 const loaded={};
 export function prime(){if(!context){try{context=new (window.AudioContext || window.webkitAudioContext)();for(const id of ['zap','chime','seruan_fajar','panji_menang','narasi_awal','narasi_menang']){const ready=fetch(assetUrl(media[id]),{signal:AbortSignal.timeout(9000)}).then(r=>r.arrayBuffer()).then(b=>context.decodeAudioData(b)).then(b=>buffers[id]=b).catch(()=>{});loaded[id]=ready;if(id==='chime')chimeReady=ready}}catch{}}context?.resume().catch(()=>{})}
+export const isMuted=()=>muted;
+// Tahan musik latar selama cutscene diputar (agar tidak tumpang tindih dengan suara video).
+export function holdMusic(on){held=!!on;sync()}
 export function unlock(){started=true;prime();sync()}
 export function mute(){muted=!muted;if(muted)stopVerse();try{localStorage.setItem('benteng-mute',muted?'1':'0')}catch{}sync()}
 export function silence(v){
